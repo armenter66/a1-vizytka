@@ -754,6 +754,12 @@ footer[id] {
   transition: background-size 0.3s ease, color 0.3s ease;
 }
 
+/* Поки скрипт не зібрав адресу, ховаємо запасний текст «[at]», але місце під нього лишаємо.
+   Якщо JavaScript вимкнено, людина побачить «armenter66 [at] gmail.com» */
+.js .contact-email.js-email:not(.is-ready) {
+  visibility: hidden;
+}
+
 .contact-email:hover {
   color: var(--ink);
   background-size: 100% 100%;
@@ -761,6 +767,152 @@ footer[id] {
 
 .contacts .actions {
   margin-top: 40px;
+}
+
+/* Дві колонки: контакти зліва, форма справа */
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+
+.contacts-grid > * {
+  min-width: 0;
+}
+
+.contacts-grid .contact-email {
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+}
+
+/* ---------- Форма зворотного зв'язку ---------- */
+
+.contact-form {
+  --error: #FF8F87; /* колір помилок, добре читається на темному фоні */
+
+  position: relative;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgb(242 244 247 / 0.14);
+  border-radius: 24px;
+  background: rgb(242 244 247 / 0.04);
+  color-scheme: dark;
+}
+
+.form-fields {
+  display: grid;
+  gap: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgb(242 244 247 / 0.85);
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid rgb(242 244 247 / 0.28);
+  border-radius: 14px;
+  background: rgb(242 244 247 / 0.06);
+  color: var(--paper);
+  font: inherit;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: rgb(242 244 247 / 0.5);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--paper);
+  background: rgb(242 244 247 / 0.1);
+}
+
+/* Синя рамка фокусу погано видно на темному фоні, тут вона жовта */
+.contact-form :focus-visible {
+  outline-color: var(--marker);
+}
+
+/* Червона рамка лише після того, як людина взаємодіяла з полем */
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--error);
+}
+
+/* Автозаповнення браузера не повинно робити поле білим */
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--paper);
+  box-shadow: 0 0 0 100px #222a3c inset;
+  caret-color: var(--paper);
+}
+
+.form-submit {
+  justify-self: start;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.form-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+/* Honeypot-поле ховаємо від людей, але не через display: none, щоб боти його бачили */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  margin-top: 16px;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status[data-type="error"] {
+  color: var(--error);
+}
+
+/* Після успішної відправки ховаємо поля і показуємо подяку */
+.contact-form.is-sent .form-fields {
+  display: none;
+}
+
+.form-status[data-type="success"] {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--paper);
+}
+
+.form-status:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .form-status[data-type="success"] {
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
 }
 
 .copyright {
@@ -787,6 +939,10 @@ footer[id] {
   }
 
   .experience {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts-grid {
     grid-template-columns: 1fr;
   }
 
@@ -853,7 +1009,7 @@ footer[id] {
     font-size: 1.5rem;            /* 26 → 24 px */
   }
 
-  .contact-email {
+  .contacts-grid .contact-email {
     font-size: 1.25rem;           /* 22 → 20 px */
   }
 
@@ -891,6 +1047,11 @@ footer[id] {
 
   .actions .btn {
     flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .form-submit {
+    justify-self: stretch;
     justify-content: center;
   }
 
