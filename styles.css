@@ -767,6 +767,64 @@ footer[id] {
     --header-h: 60px;
   }
 
+  /* Шрифти на телефоні: на 1–2 px менші, ніж на комп'ютері */
+  body {
+    font-size: 1rem;              /* 17 → 16 px */
+  }
+
+  .hero h1 {
+    font-size: 2.125rem;          /* 36 → 34 px */
+  }
+
+  h2 {
+    font-size: 1.625rem;          /* 28 → 26 px */
+  }
+
+  h3 {
+    font-size: 1.125rem;          /* 20 → 18 px */
+  }
+
+  .timeline h3,
+  .project-group h3 {
+    font-size: 1rem;              /* 17 → 16 px */
+  }
+
+  .logo {
+    font-size: 1.0625rem;         /* 18 → 17 px */
+  }
+
+  .lead {
+    font-size: 1.0625rem;         /* 19 → 17 px */
+  }
+
+  .btn {
+    font-size: 0.9375rem;         /* 16 → 15 px */
+  }
+
+  .result-title {
+    font-size: 1.125rem;          /* 20 → 18 px */
+  }
+
+  .project-name {
+    font-size: 1.0625rem;         /* 19 → 17 px */
+  }
+
+  .facts dd {
+    font-size: 1.5rem;            /* 26 → 24 px */
+  }
+
+  .contact-email {
+    font-size: 1.25rem;           /* 22 → 20 px */
+  }
+
+  .result-snippet,
+  .timeline p,
+  .project-desc,
+  .details dt,
+  .facts dt {
+    font-size: 0.875rem;          /* 15 → 14 px */
+  }
+
   .nav {
     gap: 14px;
   }
