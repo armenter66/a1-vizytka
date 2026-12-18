@@ -316,6 +316,23 @@ footer[id] {
   margin-top: 36px;
 }
 
+/* Telegram на весь рядок, дві інші кнопки ділять рядок під ним */
+.hero .actions .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.hero .actions .btn-primary {
+  flex-basis: 100%;
+}
+
+/* На комп'ютері заголовок трохи менший, щоб «на WordPress,» вміщалось в один рядок */
+@media (min-width: 901px) {
+  .hero h1 {
+    font-size: min(4.6vw, 3.75rem);
+  }
+}
+
 /* Картка пошуку */
 
 .serp {
@@ -1083,5 +1100,12 @@ footer[id] {
   .project:hover .project-url,
   .project:focus-visible .project-url {
     transform: none;
+  }
+}
+
+/* Дуже вузькі телефони (до 360 px): інакше «на WordPress,» не влазить у ширину */
+@media (max-width: 359px) {
+  .hero h1 {
+    font-size: 1.875rem;
   }
 }
