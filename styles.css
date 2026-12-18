@@ -769,6 +769,16 @@ footer[id] {
   margin-top: 40px;
 }
 
+/* Посилання на калькулятор: світле, бо синій погано читається на темному фоні */
+.calc-link {
+  margin-top: 24px;
+  color: rgb(242 244 247 / 0.72);
+}
+
+.calc-link a {
+  color: var(--paper);
+}
+
 /* Дві колонки: контакти зліва, форма справа */
 .contacts-grid {
   display: grid;
